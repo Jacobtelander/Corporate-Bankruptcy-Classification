@@ -1,0 +1,28 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# renv: commit renv.lock, not the library
+renv/library/
+renv/local/
+renv/staging/
+
+# Fitted models and regenerable data.
+# NOTE: data/processed/split.rds and output/predictions/ ARE committed, so the
+# whole group uses the identical split and can evaluate each other's models.
+output/models/
+data/processed/processed.rds
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db
