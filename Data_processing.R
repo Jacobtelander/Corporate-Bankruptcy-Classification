@@ -15,17 +15,25 @@ length(extreme_cols)              # 24
 sapply(x[extreme_cols], function(v) sum(v > 1))   # antal extremvärden per variabel
 
 
-
-
 y <- raw$`Bankrupt?`
 X <- as.matrix(raw[, -1])
 
 # 1. Remove the constant column
 X <- X[, colnames(X) != "Net Income Flag"]
 
-# 2. Cap extreme values: all valid ratios lie in [0, 1], but 24 columns
-#    contain values of 1e5-1e10. A fixed rule, so it can be applied before the split.
+# 2. Extreme values. 24 indicators contain values between 5.8e5 and 1e10,
+#    although all other values lie in [0, 1].
+share_extreme <- colMeans(X > 1)                    # share of values above 1 per indicator
+
+# 2a. Remove the 8 indicators where such values are common (18-88% of firms)
+drop_cols <- names(share_extreme)[share_extreme > 0.10]
+X <- X[, !colnames(X) %in% drop_cols]
+drop_cols                                           # should list 8 indicators
+
+# 2b. Cap the remaining rare extreme values (below 4% of firms) at 1
 X[X > 1] <- 1
+
+ncol(X)                                             # 94 - 8 = 86
 
 # 3. Stratified train/test split, 25% test
 set.seed(4711)
