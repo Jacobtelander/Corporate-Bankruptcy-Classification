@@ -37,8 +37,8 @@ ncol(X)                                             # 94 - 8 = 86
 
 # 3. Stratified train/test split, 25% test
 set.seed(4711)
-test_idx <- c(sample(which(y == 1), round(0.25 * sum(y == 1))),
-              sample(which(y == 0), round(0.25 * sum(y == 0))))
+test_idx <- sort(c(sample(which(y == 1), round(0.25 * sum(y == 1))),
+                   sample(which(y == 0), round(0.25 * sum(y == 0)))))
 X_train <- X[-test_idx, ];  y_train <- y[-test_idx]
 X_test  <- X[test_idx, ];   y_test  <- y[test_idx]
 
